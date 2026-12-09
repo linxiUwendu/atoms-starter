@@ -1,0 +1,28 @@
+{
+  "name": "atoms-demo",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "setup": "pnpm install",
+    "postinstall": "pnpm run build:shared",
+    "dev": "pnpm run build:shared && run-p dev:shared dev:backend dev:frontend",
+    "dev:shared": "pnpm --filter @atoms-demo/shared dev",
+    "dev:backend": "pnpm --filter backend start:dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "build": "pnpm -r build",
+    "build:shared": "pnpm --filter @atoms-demo/shared build",
+    "start": "pnpm --filter backend start:prod",
+    "preview": "pnpm --filter frontend preview",
+    "lint": "pnpm -r lint",
+    "test": "pnpm --filter @atoms-demo/shared test && pnpm --filter backend test",
+    "test:backend": "pnpm --filter backend test"
+  },
+  "devDependencies": {
+    "npm-run-all2": "^9.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3"
+    ]
+  }
+}

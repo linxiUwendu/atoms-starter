@@ -1,57 +1,54 @@
 # Atoms Demo
 
-类 Atoms 的 vibe coding 演示：**Vue 3 + NestJS + SQLite**。当前阶段包含项目创建、`/p/:id` 工作台布局、对话消息与项目信息的持久化。
+类 Atoms 的 vibe coding 演示：**Vue 3 + NestJS + SQLite**，pnpm monorepo。
 
-## 结构
+## 仓库结构
 
-- `frontend/` — Vue 3 + TypeScript + Vue Router + ESLint
-- `backend/` — NestJS + TypeORM + better-sqlite3 + ESLint
-- `docker-compose.yml` — 部署空壳（frontend nginx + backend API）
-
-## 本地开发
-
-```bash
-# 后端
-cd backend
-npm install
-npm run start:dev
-
-# 前端（新终端）
-cd frontend
-npm install
-npm run dev
+```text
+atoms-demo/
+├── apps/
+│   ├── frontend/          # Vue 3 工作台 + Sandpack 预览
+│   └── backend/           # NestJS API + 生成编排 + SQLite
+├── packages/
+│   └── shared/            # 共享类型、JSON 解析、API 路径
+├── docs/
+│   └── LLM_ATOMS_API.md   # Atoms Router 可用性评估
+└── package.json           # 根脚本（dev / build / test / lint）
 ```
 
-前端开发服务器将 `/api` 代理到 `http://localhost:3000`。
+## 安装与开发
+
+```bash
+corepack enable
+pnpm install       # workspace 会一并安装 apps/*、packages/*；postinstall 会编译 shared
+# 等价：pnpm run setup
+pnpm dev
+```
+
+> 请勿在根 `package.json` 定义名为 `install` 且再次调用 `pnpm -r install` 的脚本，否则会与 pnpm 生命周期互相触发形成死循环。
 
 - 首页：http://localhost:5173/
-- 工作台：http://localhost:5173/p/{projectId}
-- 健康检查：http://localhost:3000/api/health
+- 工作台：http://localhost:5173/p/{projectId} → **生成预览**
+- API：http://localhost:3000/api/health
 
-## 代码检查
+## 测试（按阶段）
 
 ```bash
-cd frontend && npm run lint
-cd backend && npm run lint
+pnpm test    # shared 解析单测 + backend 单测
+pnpm lint
+pnpm build
 ```
 
-## Docker 部署（空壳）
+## LLM / API Key 配置
+
+在 **仓库根目录** 创建 `.env`（参考 `.env.example`），详见 [docs/ENV.md](./docs/ENV.md)。
+
+- **OpenAI**：`OPENAI_API_KEY=sk-...`，`LLM_PROVIDER=openai` 或 `auto`
+- **Atoms Router**：`ATOMS_ROUTER_API_KEY=...`
+- **离线演示**：`LLM_PROVIDER=mock`
+
+## Docker
 
 ```bash
 docker compose up --build
 ```
-
-- 前端：http://localhost:8080
-- API：http://localhost:3000/api/health
-
-SQLite 数据保存在 Docker volume `backend-data`。
-
-## API 摘要
-
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| GET | `/api/health` | 健康检查 |
-| POST | `/api/projects` | 创建项目 |
-| GET | `/api/projects/:id` | 获取项目（含消息） |
-| PATCH | `/api/projects/:id` | 更新标题 |
-| POST | `/api/projects/:id/messages` | 追加消息 |

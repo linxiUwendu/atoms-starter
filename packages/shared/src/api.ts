@@ -1,0 +1,16 @@
+export const API_ROUTES = {
+  health: '/health',
+  projects: '/projects',
+  project: (id: string) => `/projects/${id}`,
+  projectMessages: (id: string) => `/projects/${id}/messages`,
+  projectGenerate: (id: string) => `/projects/${id}/generate`,
+  resources: '/resources',
+  resource: (id: string) => `/resources/${id}`,
+  resourceFork: (id: string) => `/resources/${id}/fork`,
+  scheduledTasks: '/scheduled-tasks',
+  scheduledTask: (id: string) => `/scheduled-tasks/${id}`,
+  folders: '/folders',
+  folder: (id: string) => `/folders/${id}`,
+  projectFavorite: (id: string) => `/projects/${id}/favorite`,
+  projectFolder: (id: string) => `/projects/${id}/folder`,
+} as const;
